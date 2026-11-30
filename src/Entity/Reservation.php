@@ -2,6 +2,7 @@
 
 namespace App\Entity;
 
+use App\Enum\StatutReservation;
 use App\Repository\ReservationRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
@@ -14,14 +15,17 @@ class Reservation
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
-    private ?\DateTimeImmutable $dateReservation = null;
-
     #[ORM\ManyToOne(inversedBy: 'reservation')]
     private ?SoireeJeu $soireeJeu = null;
 
     #[ORM\ManyToOne(inversedBy: 'reservation')]
     private ?Utilisateur $utilisateur = null;
+
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable:false)]
+    private ?\DateTimeImmutable $dateReservation = null;
+
+    #[ORM\Column(enumType: StatutReservation::class)]
+    private ?StatutReservation $StatutReservation = null;
 
     public function getId(): ?int
     {
@@ -48,6 +52,30 @@ class Reservation
     public function setUtilisateur(?Utilisateur $utilisateur): static
     {
         $this->utilisateur = $utilisateur;
+
+        return $this;
+    }
+
+    public function getDateReservation(): ?\DateTime
+    {
+        return $this->dateReservation;
+    }
+
+    public function setDateReservation(\DateTimeImmutable $dateReservation): static
+    {
+        $this->dateReservation = $dateReservation;
+
+        return $this;
+    }
+
+    public function getStatutReservation(): ?StatutReservation
+    {
+        return $this->StatutReservation;
+    }
+
+    public function setStatutReservation(StatutReservation $StatutReservation): static
+    {
+        $this->StatutReservation = $StatutReservation;
 
         return $this;
     }

@@ -14,7 +14,7 @@ class EmailService
         
     }
 
-    public function envoyerEmail(string $emailUtilisateur): void
+    public function envoyerEmailConfirmation(string $emailUtilisateur): void
     {
         $email = (new Email())
         ->from('gamehub@mail.com')

@@ -5,10 +5,13 @@ namespace App\Entity;
 use App\Repository\UtilisateurRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
+use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
+use Symfony\Component\Security\Core\User\UserInterface;
 
 #[ORM\Entity(repositoryClass: UtilisateurRepository::class)]
-class Utilisateur
+class Utilisateur implements UserInterface, PasswordAuthenticatedUserInterface
 {
     #[ORM\Id]
     #[ORM\GeneratedValue]
@@ -24,7 +27,7 @@ class Utilisateur
     #[ORM\Column(length: 100)]
     private ?string $email = null;
 
-    #[ORM\Column(length: 50)]
+    #[ORM\Column(length: 250)]
     private ?string $mot_de_passe = null;
 
     /**
@@ -32,6 +35,12 @@ class Utilisateur
      */
     #[ORM\OneToMany(targetEntity: Reservation::class, mappedBy: 'utilisateur')]
     private Collection $reservation;
+
+    #[ORM\Column(type: Types::JSON)]
+    private array $Roles = [];
+
+    #[ORM\Column(type: Types::BOOLEAN)]
+    private ?bool $estConfirme = false;
 
     public function __construct()
     {
@@ -79,7 +88,13 @@ class Utilisateur
         return $this;
     }
 
-    public function getMotDePasse(): ?string
+    
+    public function getUserIdentifier(): string
+    {
+        return (string) $this->email; 
+    }
+
+    public function getPassword(): ?string
     {
         return $this->mot_de_passe;
     }
@@ -117,6 +132,32 @@ class Utilisateur
                 $reservation->setUtilisateur(null);
             }
         }
+
+        return $this;
+    }
+
+    public function getRoles(): array
+    {
+        $Roles = $this->Roles;
+        $Roles[] = 'ROLE_USER';
+        return array_unique($Roles);
+    }
+
+    public function setRoles(array $Roles): static
+    {
+        $this->Roles = $Roles;
+
+        return $this;
+    }
+
+    public function isEstConfirme(): ?bool
+    {
+        return $this->estConfirme;
+    }
+
+    public function setEstConfirme(bool $estConfirme): static
+    {
+        $this->estConfirme = $estConfirme;
 
         return $this;
     }

@@ -16,10 +16,13 @@
         {% for jeu in jeux %}
             <h3>Titre : {{ jeu.titre }} </h3>
             <ul>
-                <li>{{ jeu.description }}</li>
-                <li>{{ jeu.duree_moyenne }}</li>
-                <li>{{ jeu.age_minimum }}</li>
-                <li>{{ jeu.nombre_joueurs }}</li>
+                <li>Description : {{ jeu.description }}</li>
+                {# 
+                <li>Durée moyenne : {{ jeu.duree_moyenne }}</li>
+                <li>Age minimum :{{ jeu.age_minimum }}</li>
+                <li>Nombre de joueurs: {{ jeu.nombre_joueurs }}</li>
+                <li>Catégories : {{ jeu.Categorie ? jeu.Categorie.nomCategorie : '' }}</li>
+                #}
             </ul>
         {% endfor %}
     {% endif %}

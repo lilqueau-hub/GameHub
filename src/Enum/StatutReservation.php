@@ -11,7 +11,7 @@ enum StatutReservation: string
     {
         return match($this) {
             self::RESERVE => 'Réservation effectuée',
-            self::DISPONIBLE => 'Disponible'
+            self::DISPONIBLE => 'Disponible',
         };
     }
 }

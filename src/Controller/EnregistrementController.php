@@ -17,6 +17,7 @@ final class EnregistrementController extends AbstractController
     //         'controller_name' => 'EnregistrementController',
     //     ]);
     // }
+    #[Route('/verification', name: 'app_verification_email')]
     #[Route('/enregistrement', name: 'app_enregistrement')]
     public function enregistrement(Request $request, InscriptionService $inscriptionService): Response
     {
