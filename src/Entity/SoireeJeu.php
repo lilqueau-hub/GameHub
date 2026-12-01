@@ -38,9 +38,16 @@ class SoireeJeu
     #[ORM\ManyToOne(inversedBy: 'soireeJeus')]
     private ?Jeu $jeusoiree = null;
 
+    /**
+     * @var Collection<int, Reservation>
+     */
+    #[ORM\OneToMany(targetEntity: Reservation::class, mappedBy: 'soireeReservation')]
+    private Collection $reservations;
+
     public function __construct()
     {
         $this->reservation = new ArrayCollection();
+        $this->reservations = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -136,5 +143,13 @@ class SoireeJeu
         $this->jeusoiree = $jeusoiree;
 
         return $this;
+    }
+
+    /**
+     * @return Collection<int, Reservation>
+     */
+    public function getReservations(): Collection
+    {
+        return $this->reservations;
     }
 }

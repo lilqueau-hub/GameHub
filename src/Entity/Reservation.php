@@ -27,6 +27,9 @@ class Reservation
     #[ORM\Column(enumType: StatutReservation::class)]
     private ?StatutReservation $StatutReservation = null;
 
+    #[ORM\ManyToOne(inversedBy: 'reservations')]
+    private ?SoireeJeu $soireeReservation = null;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -76,6 +79,18 @@ class Reservation
     public function setStatutReservation(StatutReservation $StatutReservation): static
     {
         $this->StatutReservation = $StatutReservation;
+
+        return $this;
+    }
+
+    public function getSoireeReservation(): ?SoireeJeu
+    {
+        return $this->soireeReservation;
+    }
+
+    public function setSoireeReservation(?SoireeJeu $soireeReservation): static
+    {
+        $this->soireeReservation = $soireeReservation;
 
         return $this;
     }
