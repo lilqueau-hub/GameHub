@@ -5,7 +5,7 @@ namespace App\Controller;
 use App\Repository\UtilisateurRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
-use Symfony\Component\BrowserKit\Request;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use SymfonyCasts\Bundle\VerifyEmail\Exception\VerifyEmailExceptionInterface;
@@ -13,14 +13,6 @@ use SymfonyCasts\Bundle\VerifyEmail\VerifyEmailHelperInterface;
 
 final class VerificationEmailController extends AbstractController
 {
-    // #[Route('/verification/email', name: 'app_verification_email')]
-    // public function index(): Response
-    // {
-    //     return $this->render('verification_email/index.html.twig', [
-    //         'controller_name' => 'VerificationEmailController',
-    //     ]);
-    // }
-
     #[Route('verifier-email', name: 'app_verification_email', methods: ['GET'])]
     public function verifierEmail(
         Request $request,

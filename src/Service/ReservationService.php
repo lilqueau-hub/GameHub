@@ -48,7 +48,7 @@ class ReservationService
         $reservation->setDateReservation($maintenant);
         $reservation->setStatutReservation(StatutReservation::RESERVE);
 
-        $reservationDisponible->getDateReservation(false);
+        $reservationDisponible->getDateReservation(true);
         $this->em->persist($reservation);
         $this->em->flush();
 

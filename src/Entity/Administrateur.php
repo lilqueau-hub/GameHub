@@ -36,7 +36,7 @@ class Administrateur
     /**
      * @var Collection<int, SoireeJeu>
      */
-    #[ORM\OneToMany(targetEntity: SoireeJeu::class, mappedBy: 'adÃministrateur')]
+    #[ORM\OneToMany(targetEntity: SoireeJeu::class, mappedBy: 'adï¿½ministrateur')]
     private Collection $soireeJeus;
 
     public function __construct()
@@ -147,7 +147,7 @@ class Administrateur
     {
         if (!$this->soireeJeus->contains($soireeJeu)) {
             $this->soireeJeus->add($soireeJeu);
-            $soireeJeu->setAdÃministrateur($this);
+            $soireeJeu->setAdministrateur($this);
         }
 
         return $this;
@@ -157,8 +157,8 @@ class Administrateur
     {
         if ($this->soireeJeus->removeElement($soireeJeu)) {
             // set the owning side to null (unless already changed)
-            if ($soireeJeu->getAdÃministrateur() === $this) {
-                $soireeJeu->setAdÃministrateur(null);
+            if ($soireeJeu->getAdministrateur() === $this) {
+                $soireeJeu->setAdministrateur(null);
             }
         }
 
