@@ -14,14 +14,19 @@ class EmailService
         
     }
 
-    public function envoyerEmailConfirmation(string $emailUtilisateur): void
+    public function envoyerEmailConfirmation(
+        string $destinataire,
+        string $urlConfirmation
+    ): void
     {
         $email = (new Email())
-        ->from('gamehub@mail.com')
-        ->to($emailUtilisateur)
-        ->subject('Bienvenue au gameHub !')
-        ->text('Bienvenue ! Votre compte de GameHub a été créé.');
-
-        $this->mailer->send($email);
+            ->from('gamehub@mail.com')
+            ->to($destinataire)
+            ->subject('Confirmez votre adresse e-mail')
+            ->html(
+                '<h1>Bienvenue au gamehub</h1>
+                <p>Votre compte de GameHub a été créé.</p>'
+            );
+            $this->mailer->send($email);
     }
 }

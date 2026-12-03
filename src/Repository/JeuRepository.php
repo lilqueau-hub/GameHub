@@ -16,6 +16,18 @@ class JeuRepository extends ServiceEntityRepository
         parent::__construct($registry, Jeu::class);
     }
 
+    /**
+     * @return Jeu[]
+     */
+    public function rechercheParTitre(string $titre): array
+    {
+        return $this->createQueryBuilder('j')
+            ->andWhere('LOWER(j.titre) LIKE LOWER(:titre)')
+            ->setParameter('titre', '%' . $titre . '%')
+            ->getQuery()
+            ->getResult();
+    }
+
 //    /**
 //     * @return Jeu[] Returns an array of Jeu objects
 //     */

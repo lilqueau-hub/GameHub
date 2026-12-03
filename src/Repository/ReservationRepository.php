@@ -3,6 +3,8 @@
 namespace App\Repository;
 
 use App\Entity\Reservation;
+use App\Entity\SoireeJeu;
+use App\Entity\Utilisateur;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
@@ -14,6 +16,16 @@ class ReservationRepository extends ServiceEntityRepository
     public function __construct(ManagerRegistry $registry)
     {
         parent::__construct($registry, Reservation::class);
+    }
+
+    public function rechercheParUtilisateurEtSoiree(
+        Utilisateur $utilisateur,
+        SoireeJeu $soireeJeu
+    ): ?Reservation {
+        return $this->findOneBy([
+            'utilisateur' => $utilisateur,
+            'soireeJeu' => $soireeJeu,
+        ]);
     }
 
 //    /**

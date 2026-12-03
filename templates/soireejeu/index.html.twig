@@ -5,25 +5,26 @@
 
 <h1>Soirées</h1>
 
-{% if soireejeu is empty %}
+{% if soireejeux is empty %}
     <p>Aucune soirée trouvée</p>
 {% else %}
     <table border="1" cellpadding="10">
         <thead>
             <tr>
-                <th>Titre</th>
+                <th>Jeu</th>
+                <th>Date de la soirée</th>
+                <th>Nombre maximum de participants</th>
             </tr>
         </thead>
-        <thbody>
+        <tbody>
             {% for soireejeu in soireejeux %}
                 <tr>
-                    <td>{{ soireejeu.titre }}</td>
-                    <td>{{ soireejeu.jeu_associe }}</td>
-                    <td>{{ soireejeu.date_soiree }}</td>
-                    <td>{{ soireejeu.nombre_joueurs }}</td>
+                    <td>{{ soireejeu.jeuAssocie }}</td>
+                    <td>{{ soireejeu.dateSoiree|date('d/m/Y H:i') }}</td>
+                    <td>{{ soireejeu.nombremaxParticipants }}</td>
                 </tr>
             {% endfor %}
-        </thbody>
+        </tbody>
     </table>
 {% endif %}
 {% endblock %}

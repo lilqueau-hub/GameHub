@@ -10,14 +10,7 @@ use Symfony\Component\Routing\Attribute\Route;
 
 final class EnregistrementController extends AbstractController
 {
-    // #[Route('/enregistrement', name: 'app_enregistrement')]
-    // public function index(): Response
-    // {
-    //     return $this->render('enregistrement/index.html.twig', [
-    //         'controller_name' => 'EnregistrementController',
-    //     ]);
-    // }
-    #[Route('/verification', name: 'app_verification_email')]
+    // #[Route('/verification', name: 'app_verification_email')]
     #[Route('/enregistrement', name: 'app_enregistrement')]
     public function enregistrement(Request $request, InscriptionService $inscriptionService): Response
     {
@@ -43,16 +36,14 @@ final class EnregistrementController extends AbstractController
             }
 
             // Appeler le service pour effecturer l'inscription
-            $inscriptionReussie =
-            $inscriptionService->inscrireUtilisateur(
-                $nom,
-                $prenom,
-                $email,
-                $mdp
-            );
-
+            $inscriptionReussie = $inscriptionService->inscrireUtilisateur($nom, $prenom, $email, $mdp);
+            
+            if (!$inscriptionReussie){
+                $this->addFlash('error', "Cette adresse email existe déjà.");
+                return $this->redirectToRoute('app_enregistrement');
+            }
             $this->addFlash('success', 'Votre compte a été créé. Un e-mail de confirmation vous a été envoyé. Consultez votre boîte mail.');
-
+            
             return $this->redirectToRoute('app_connexion');
         }
 

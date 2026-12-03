@@ -32,8 +32,8 @@ class ReservationService
         }
 
         $reservationDisponible = $this->reservationRepository->findOneBy([
-            'soiree' => $soireejeu,
-            'disponibilite' => true
+            'soireeJeu' => $soireejeu,
+            'StatutReservation' => StatutReservation::DISPONIBLE,
         ]);
 
         if (!$reservationDisponible){
@@ -48,7 +48,6 @@ class ReservationService
         $reservation->setDateReservation($maintenant);
         $reservation->setStatutReservation(StatutReservation::RESERVE);
 
-        $reservationDisponible->getDateReservation(true);
         $this->em->persist($reservation);
         $this->em->flush();
 
